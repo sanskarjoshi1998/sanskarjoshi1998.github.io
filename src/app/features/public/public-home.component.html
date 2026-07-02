@@ -1,0 +1,212 @@
+<app-navbar></app-navbar>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="home" class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text" appAnimateOnScroll animType="fade-up">
+      <p class="eyebrow">Portfolio</p>
+      <h1>{{ profile()?.fullName || 'Your Name' }}</h1>
+      <p class="hero-title">{{ profile()?.title || 'Your Professional Title' }}</p>
+      <p class="hero-summary">{{ profile()?.summary || 'A short bio about who you are goes here. Edit this from your admin dashboard.' }}</p>
+
+      <div class="hero-meta">
+        @if (profile()?.city) {
+          <span><i class="fa-solid fa-location-dot"></i> {{ profile()?.city }}{{ profile()?.country ? ', ' + profile()?.country : '' }}</span>
+        }
+        @if (profile()?.email) {
+          <span><i class="fa-solid fa-envelope"></i> {{ profile()?.email }}</span>
+        }
+      </div>
+
+      <div class="hero-actions" appAnimateOnScroll animType="fade-up" [animDelay]="150">
+        @if (profile()?.resumeFileUrl) {
+          <a [href]="profile()?.resumeFileUrl" target="_blank" class="btn btn-primary">
+            <i class="fa-solid fa-download"></i> Download Resume
+          </a>
+        }
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+
+      @if (socialLinks().length > 0) {
+        <div class="hero-social" appAnimateOnScroll animType="fade-up" [animDelay]="280">
+          @for (link of socialLinks(); track link.id; let i = $index) {
+            <a [href]="link.url" target="_blank" [attr.aria-label]="link.platform" class="social-icon"
+               appAnimateOnScroll animType="scale-in" [animDelay]="300 + i * 60">
+              <i [class]="'fa-brands ' + (link.iconName || 'fa-link')"></i>
+            </a>
+          }
+        </div>
+      }
+    </div>
+
+    @if (profile()?.profileImageUrl) {
+      <div class="hero-image" appAnimateOnScroll animType="fade-left" [animDelay]="100">
+        <img [src]="profile()?.profileImageUrl" [alt]="profile()?.fullName" />
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ═══════════════ EXPERIENCE ═══════════════ -->
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title" appAnimateOnScroll animType="fade-up">Experience</h2>
+    <p class="section-subtitle" appAnimateOnScroll animType="fade-up" [animDelay]="80">Where I've worked and what I've done</p>
+
+    @if (experience().length === 0) {
+      <p class="empty-state">No experience added yet.</p>
+    }
+
+    <div class="timeline">
+      @for (job of experience(); track job.id; let i = $index) {
+        <div class="timeline-item" appAnimateOnScroll animType="fade-up" [animDelay]="i * 100">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content card">
+            <div class="timeline-header">
+              <div>
+                <h3>{{ job.jobTitle }}</h3>
+                <p class="timeline-org">{{ job.companyName }}{{ job.location ? ' · ' + job.location : '' }}</p>
+              </div>
+              <span class="timeline-date">{{ formatDateRange(job.startDate, job.endDate, job.currentlyWorking) }}</span>
+            </div>
+            @if (job.description) {
+              <p class="timeline-desc">{{ job.description }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EDUCATION ═══════════════ -->
+<section id="education" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" appAnimateOnScroll animType="fade-up">Education</h2>
+    <p class="section-subtitle" appAnimateOnScroll animType="fade-up" [animDelay]="80">My academic background</p>
+
+    @if (education().length === 0) {
+      <p class="empty-state">No education added yet.</p>
+    }
+
+    <div class="grid-2">
+      @for (edu of education(); track edu.id; let i = $index) {
+        <div class="card" appAnimateOnScroll animType="fade-up" [animDelay]="i * 100">
+          <h3>{{ edu.degree }}{{ edu.fieldOfStudy ? ', ' + edu.fieldOfStudy : '' }}</h3>
+          <p class="timeline-org">{{ edu.institution }}</p>
+          <span class="timeline-date">{{ formatDateRange(edu.startDate, edu.endDate) }}</span>
+          @if (edu.grade) {
+            <p class="grade">Grade: {{ edu.grade }}</p>
+          }
+          @if (edu.description) {
+            <p class="timeline-desc">{{ edu.description }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title" appAnimateOnScroll animType="fade-up">Skills</h2>
+    <p class="section-subtitle" appAnimateOnScroll animType="fade-up" [animDelay]="80">Technologies and tools I work with</p>
+
+    @if (skills().length === 0) {
+      <p class="empty-state">No skills added yet.</p>
+    }
+
+    <div class="skills-groups">
+      @for (group of groupedSkills(); track group.category; let gi = $index) {
+        <div class="skills-group" appAnimateOnScroll animType="fade-up" [animDelay]="gi * 120">
+          <h4>{{ group.category }}</h4>
+          <div class="skill-bars">
+            @for (skill of group.skills; track skill.id; let si = $index) {
+              <div class="skill-bar-row" appAnimateOnScroll animType="fade-right" [animDelay]="gi * 80 + si * 60">
+                <div class="skill-bar-label">
+                  <span>{{ skill.name }}</span>
+                </div>
+                <div class="skill-bar-track">
+                  <!-- The bar animates width from 0→value once .is-visible is on the parent -->
+                  <div class="skill-bar-fill" [style.width.%]="skill.proficiencyLevel || 80"></div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CERTIFICATIONS ═══════════════ -->
+<section id="certifications" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" appAnimateOnScroll animType="fade-up">Certifications</h2>
+    <p class="section-subtitle" appAnimateOnScroll animType="fade-up" [animDelay]="80">Professional certifications I've earned</p>
+
+    @if (certifications().length === 0) {
+      <p class="empty-state">No certifications added yet.</p>
+    }
+
+    <div class="grid-2">
+      @for (cert of certifications(); track cert.id; let i = $index) {
+        <div class="card" appAnimateOnScroll animType="scale-in" [animDelay]="i * 90">
+          <h3>{{ cert.name }}</h3>
+          <p class="timeline-org">{{ cert.issuingOrganization }}</p>
+          @if (cert.issueDate) {
+            <span class="timeline-date">Issued {{ formatDateRange(cert.issueDate) }}</span>
+          }
+          @if (cert.credentialUrl) {
+            <p><a [href]="cert.credentialUrl" target="_blank" class="credential-link">View credential <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="section">
+  <div class="container contact-inner">
+    <div appAnimateOnScroll animType="fade-up">
+      <h2 class="section-title">Get in touch</h2>
+      <p class="section-subtitle">Have an opportunity or just want to say hi? Send me a message.</p>
+
+      @if (contactStatus() === 'sent') {
+        <p class="form-success"><i class="fa-solid fa-circle-check"></i> Message sent — thanks for reaching out! I'll get back to you soon.</p>
+      } @else {
+        <form (ngSubmit)="submitContact()">
+          <label for="senderName">Your name</label>
+          <input id="senderName" type="text" [(ngModel)]="contactForm.senderName" name="senderName" required />
+
+          <label for="senderEmail">Your email</label>
+          <input id="senderEmail" type="email" [(ngModel)]="contactForm.senderEmail" name="senderEmail" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" [(ngModel)]="contactForm.message" name="message" required></textarea>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 24px;" [disabled]="contactStatus() === 'sending'">
+            @if (contactStatus() === 'sending') {
+              <i class="fa-solid fa-circle-notch fa-spin"></i> Sending...
+            } @else {
+              Send message
+            }
+          </button>
+
+          @if (contactStatus() === 'error') {
+            <p class="form-error">Something went wrong. Please try again.</p>
+          }
+        </form>
+      }
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© {{ profile()?.fullName || 'Your Name' }} — Built with Spring Boot &amp; Angular</p>
+    <a routerLink="/admin/login" class="admin-link">Admin</a>
+  </div>
+</footer>

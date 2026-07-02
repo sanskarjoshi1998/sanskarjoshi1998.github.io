@@ -1,0 +1,294 @@
+.hero {
+  padding: 100px 0 80px;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(91, 140, 255, 0.15), transparent);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.hero-text {
+  max-width: 640px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 1.3rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.hero-summary {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 28px;
+}
+
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-social {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.social-icon:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.hero-image img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.section-alt {
+  background: var(--color-bg-elevated);
+}
+
+.empty-state {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* Timeline (experience) */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.timeline-marker {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  margin-top: 28px;
+  flex-shrink: 0;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.timeline-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.timeline-org {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.timeline-desc {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.grade {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: 8px;
+}
+
+/* Grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 720px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.credential-link {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+/* Skills */
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 720px) {
+  .skills-groups { grid-template-columns: 1fr; }
+}
+
+.skills-group h4 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+.skill-bar-row {
+  margin-bottom: 14px;
+}
+
+.skill-bar-label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.skill-bar-track {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+  border-radius: 3px;
+}
+
+/* Contact */
+.contact-inner form {
+  max-width: 540px;
+}
+
+.form-success {
+  color: #4ade80;
+  font-size: 1rem;
+  margin-top: 16px;
+}
+
+.form-error {
+  color: #f87171;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: 32px 0;
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.admin-link {
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+  font-size: 0.8rem;
+}
+
+.admin-link:hover {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .hero-inner { flex-direction: column-reverse; text-align: left; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-image img { width: 160px; height: 160px; }
+}
+
+/* ── Skill bar width animation ─────────────────────────────────
+   The bar starts at 0 width. When the parent .skill-bar-row gets
+   .is-visible from the directive, the fill transitions to its
+   actual [style.width] value. The 0.6s delay gives the fade-in
+   time to finish first so both effects don't compete visually.
+─────────────────────────────────────────────────────────────── */
+.skill-bar-fill {
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+/* Before the row is visible, pin the bar to 0 */
+.skill-bar-row:not(.is-visible) .skill-bar-fill {
+  width: 0 !important;
+}

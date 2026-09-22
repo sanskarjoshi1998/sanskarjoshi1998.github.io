@@ -10,7 +10,7 @@ services:
       MYSQL_USER: ${DB_USERNAME}
       MYSQL_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
@@ -61,6 +61,7 @@ services:
       - backend
     ports:
       - "80:80"
+      - "443:443"
     networks:
       - portfolio-net
 

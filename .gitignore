@@ -7,6 +7,7 @@ backend/.mvn/
 backend/*.iml
 backend/.idea/
 backend/HELP.md
+backend/src/main/resources/application-local.yml
 
 # Frontend (Angular/Node)
 frontend/node_modules/
